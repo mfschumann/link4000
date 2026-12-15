@@ -36,6 +36,12 @@ _DEFAULTS = {
             "folder_name_exclusion_patterns": [],
         },
         "edge_history": {"enabled": True, "max_age_days": 30},
+        "brave_favorites": {
+            "enabled": True,
+            "folder_tags_enabled": True,
+            "folder_name_exclusion_patterns": [],
+        },
+        "brave_history": {"enabled": True, "max_age_days": 30},
     },
     "colors": {
         "web": "#0066CC",
@@ -592,6 +598,24 @@ enabled = true
 
 # Edge browser history config:
 [sources.edge_history]
+# Set to false to disable this source
+enabled = true
+# Maximum age in days for history items (0 = no limit)
+max_age_days = 30
+
+# Brave browser favorites config (reads all profiles):
+[sources.brave_favorites]
+# Set to false to disable this source
+enabled = true
+# Convert the favorites folder path into tags (default: true)
+# folder_tags_enabled = true
+# Regex patterns matched against the folder path below the browser's root
+# folder, which always has a leading and trailing "/" (e.g. "/Arbeit/Projekt/").
+# Matched parts are removed before the remaining segments become tags.
+# folder_name_exclusion_patterns = []
+
+# Brave browser history config (reads all profiles):
+[sources.brave_history]
 # Set to false to disable this source
 enabled = true
 # Maximum age in days for history items (0 = no limit)

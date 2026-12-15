@@ -11,7 +11,7 @@ Link4000 allows you to:
 - Store and organize URLs and file paths with custom tags
 - Search and filter links by title, tags, or type
 - View recently used files from Windows, Linux (GNOME), or macOS
-- Import favorites and browsing history from Microsoft Edge browser
+- Import favorites and browsing history from Microsoft Edge and Brave browsers
 - Access Microsoft Office recent documents (Windows)
 - Open links in your default browser or file manager
 - Open SharePoint Office documents in the native Office app on Windows,
@@ -193,6 +193,8 @@ When changing config keys in `link4000/utils/config.py`, update
 #   - office_recent: Recent Office documents (Windows)
 #   - edge_favorites: Microsoft Edge browser favorites
 #   - edge_history: Microsoft Edge browser browsing history
+#   - brave_favorites: Brave browser favorites (all profiles)
+#   - brave_history: Brave browser browsing history (all profiles)
 
 # Windows recent files
 [sources.recent_windows]
@@ -311,6 +313,8 @@ link4000/
 │   ├── __init__.py  # Auto-registers all plugins
 │   ├── recent_docs_windows.py # Windows recent files
 │   ├── recent_docs_linux_gnome.py # Linux/GNOME recent files
+│   ├── brave_favorites.py # Brave browser favorites (multi-profile)
+│   ├── brave_history.py # Brave browser history (multi-profile)
 │   ├── edge_favorites.py # Edge browser favorites
 │   ├── edge_history.py # Edge browser history
 │   └── office_recent_docs.py # Office recent documents
@@ -343,6 +347,8 @@ main.py                  # Application entry point
 | Recent Files        | ✅       | ✅ (GNOME) | -     |
 | Edge Favorites      | ✅       | ✅         | ✅     |
 | Edge History        | ✅       | ✅         | ✅     |
+| Brave Favorites     | ✅       | ✅         | ✅     |
+| Brave History       | ✅       | ✅         | ✅     |
 | Office Recent       | ✅       | -         | -     |
 | UNC Path Resolution | ✅       | -         | -     |
 

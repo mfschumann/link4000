@@ -90,6 +90,12 @@ enabled = false
 [sources.edge_history]
 enabled = false
 
+[sources.brave_favorites]
+enabled = false
+
+[sources.brave_history]
+enabled = false
+
 [global]
 reload_interval_minutes = 15
 """)

@@ -83,6 +83,8 @@ class TestConfigDefaults:
         assert "office_recent" in sources
         assert "edge_favorites" in sources
         assert "edge_history" in sources
+        assert "brave_favorites" in sources
+        assert "brave_history" in sources
 
     def test_default_exclusion_patterns(self):
         """Test default exclusion_patterns is an empty list."""
@@ -96,6 +98,17 @@ class TestConfigDefaults:
         assert source_cfg["enabled"] is True
         assert source_cfg["folder_tags_enabled"] is True
         assert source_cfg["folder_name_exclusion_patterns"] == []
+
+    def test_brave_source_defaults(self):
+        """Test that brave_favorites and brave_history defaults match expectations."""
+        fav_cfg = config.get_source_config("brave_favorites")
+        assert fav_cfg["enabled"] is True
+        assert fav_cfg["folder_tags_enabled"] is True
+        assert fav_cfg["folder_name_exclusion_patterns"] == []
+
+        hist_cfg = config.get_source_config("brave_history")
+        assert hist_cfg["enabled"] is True
+        assert hist_cfg["max_age_days"] == 30
 
     def test_detect_system_theme_returns_light_or_dark(self):
         """Test that detect_system_theme returns 'light' or 'dark'."""
@@ -525,6 +538,8 @@ web = "#FF0000"
         assert "office_recent" in full_cfg["sources"]
         assert "edge_favorites" in full_cfg["sources"]
         assert "edge_history" in full_cfg["sources"]
+        assert "brave_favorites" in full_cfg["sources"]
+        assert "brave_history" in full_cfg["sources"]
 
     def test_full_config_user_source_config(self, temp_config):
         """Test that user source config overrides defaults."""
@@ -922,5 +937,15 @@ class TestConfigSchema:
         for section in ("colors", "colors_dark"):
             props = schema["properties"][section]["properties"]
             defaults = config._DEFAULTS[section]
+            for key, value in defaults.items():
+                assert props[key]["default"] == value
+
+    def test_schema_sources_match_code(self):
+        """Test that schema source entries cover all default sources and match defaults."""
+        schema = self._load_schema()
+        source_props = schema["properties"]["sources"]["properties"]
+        for source_name, defaults in config._DEFAULTS["sources"].items():
+            assert source_name in source_props
+            props = source_props[source_name]["properties"]
             for key, value in defaults.items():
                 assert props[key]["default"] == value

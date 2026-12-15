@@ -57,7 +57,7 @@
     },
     "sources": {
       "title": "Source plugin configuration",
-      "description": "Source plugins configuration. Set enabled = false to disable a source (defaults to true). Available sources: recent_windows (recent files on Windows), recent_linux_gnome (recent files on Linux/GNOME), office_recent (recent Office documents on Windows), edge_favorites (Microsoft Edge browser favorites), edge_history (Microsoft Edge browser browsing history).",
+      "description": "Source plugins configuration. Set enabled = false to disable a source (defaults to true). Available sources: recent_windows (recent files on Windows), recent_linux_gnome (recent files on Linux/GNOME), office_recent (recent Office documents on Windows), edge_favorites (Microsoft Edge browser favorites), edge_history (Microsoft Edge browser browsing history), brave_favorites (Brave browser favorites across all profiles), brave_history (Brave browser browsing history across all profiles).",
       "type": "object",
       "additionalProperties": {
         "description": "Configuration for a source plugin: enabled and optional max_age_days.",
@@ -155,6 +155,48 @@
         },
         "edge_history": {
           "description": "Microsoft Edge browser browsing history source.",
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "description": "Set to false to disable this source (defaults to true).",
+              "type": "boolean",
+              "default": true
+            },
+            "max_age_days": {
+              "description": "Maximum age in days for history items (0 = no limit).",
+              "type": "integer",
+              "minimum": 0,
+              "default": 30
+            }
+          }
+        },
+        "brave_favorites": {
+          "description": "Brave browser favorites source (all profiles).",
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "description": "Set to false to disable this source (defaults to true).",
+              "type": "boolean",
+              "default": true
+            },
+            "folder_tags_enabled": {
+              "description": "Convert the favorites folder path into tags (default: true).",
+              "type": "boolean",
+              "default": true
+            },
+            "folder_name_exclusion_patterns": {
+              "description": "Regex patterns matched against the folder path below the browser's root folder, which always has a leading and trailing \"/\" (e.g. \"/Arbeit/Projekt/\"); matched parts are removed before the remaining segments become tags. Example: with [\"^/Arbeit/\"] a link in <root>/Arbeit/Projekte only gets the tag 'Projekte'.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [],
+              "examples": [["^/Arbeit/"]]
+            }
+          }
+        },
+        "brave_history": {
+          "description": "Brave browser browsing history source (all profiles).",
           "type": "object",
           "properties": {
             "enabled": {

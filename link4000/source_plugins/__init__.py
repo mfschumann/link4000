@@ -9,6 +9,8 @@ Plugins are automatically registered with SourceRegistry via the
 module imports all plugin modules to ensure they get registered.
 """
 
+from link4000.source_plugins.brave_favorites import BraveFavoritesSource
+from link4000.source_plugins.brave_history import BraveHistorySource
 from link4000.source_plugins.edge_favorites import EdgeFavoritesSource
 from link4000.source_plugins.edge_history import EdgeHistorySource
 from link4000.source_plugins.office_recent_docs import OfficeRecentSource
@@ -16,6 +18,8 @@ from link4000.source_plugins.recent_docs_linux_gnome import RecentDocsLinuxGnome
 from link4000.source_plugins.recent_docs_windows import RecentDocsWindowsSource
 
 __all__ = [
+    "BraveFavoritesSource",
+    "BraveHistorySource",
     "EdgeFavoritesSource",
     "EdgeHistorySource",
     "OfficeRecentSource",
